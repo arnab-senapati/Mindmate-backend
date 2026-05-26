@@ -1,0 +1,18 @@
+# ============================================================
+#  MindMate AI — Environment Variables
+#  ⚠️  NEVER commit this file to GitHub / any public repo
+#  Add ".env" to your .gitignore file immediately!
+# ============================================================
+
+# ── Anthropic API Key ────────────────────────────────────────
+# Get your key from: https://console.anthropic.com/settings/keys
+# It looks like:     sk-ant-api03-xxxxxxxxxxxxxxxxxxxxxxxx
+GEMINI_API_KEY=AIzaSyAd7ZCDUJz44dv8r2FDVUJcnmi8OGK4G4g
+
+# ── Server Config ────────────────────────────────────────────
+PORT=3001
+
+# ── Frontend URL (for CORS) ──────────────────────────────────
+# Development: http://localhost:3000
+# Production:  https://yourdomain.com
+FRONTEND_URL=http://localhost:3000
