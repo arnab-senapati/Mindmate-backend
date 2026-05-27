@@ -18,24 +18,11 @@ const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 
-// Support multiple origins (comma-separated in env: "https://your-app.vercel.app,http://localhost:3000")
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:3000")
-  .split(",")
-  .map((s) => s.trim());
-
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      // Allow requests with no origin (mobile apps, curl, etc.)
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(null, false);
-    },
-    methods: ["POST", "GET"],
-  })
-);
+// Allow all origins to avoid CORS issues
+app.use(cors({
+  origin: "*",
+  methods: ["POST", "GET"]
+}));
 
 // ============================================================
 // Health Route
@@ -234,7 +221,7 @@ Has something happened recently that made the loneliness stronger?"
     // --------------------------------------------------------
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
       {
         method: "POST",
 
